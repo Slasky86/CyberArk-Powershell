@@ -40,21 +40,21 @@ if ($ClusterVaultService -notin "",$null) {
 
                 $mailbody = "PrivateArk Service has started on $env:computername after a reboot of the server. This is the primary node"
                 Start-Service "Cyber-Ark Event Notification Engine" -ErrorAction STOP
-                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
                 break
             }
             
             if ($PrivateArkService.status -ne "Running" -and $DRservice.Status -ne "Running" -and $ClusterVaultService.Status -eq "Running") {
 
                 $mailbody = "Cluster Vault Manager has started on $env:computername after a reboot of the server. This is the standby node in the cluster."
-                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority Normal -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority Normal -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
             
             }
 
             if ($ClusterVaultService.Status -eq "Running" -and $PrivateArkService.status -ne "Running" -and $DRservice.status -eq "Running") {
 
                 $mailbody = "Cluster Vault service has started on $env:computername. This is the DR node"
-                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority Normal -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+                Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority Normal -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
     
             }
         }
@@ -64,7 +64,7 @@ if ($ClusterVaultService -notin "",$null) {
 
         $errormessage = $_.Exception.message
         $mailbody = "PrivateArk Service has not started on $env:computername. Errormessage: $errormessage! Please advice that the service must be started manually for the CyberArk enviroment to work"
-        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
         
     }
 
@@ -78,7 +78,7 @@ if ($ClusterVaultService -in "",$null) {
         if ($DRservice.status -ne "Running" -and $PrivateArkService.status -eq "Running") {
 
             $mailbody = "PrivateArk Service has started on $env:computername."
-            Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+            Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
             
 
         }
@@ -88,7 +88,7 @@ if ($ClusterVaultService -in "",$null) {
 
         $errormessage = $_.Exception.message
         $mailbody = "PrivateArk Service has not started on $env:computername. Errormessage: $errormessage! Check logs and verify service"
-        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
         
 
     }
@@ -106,7 +106,7 @@ if ($ClusterVaultService -in "",$null) {
 
         $errormessage = $_.Exception.message
         $mailbody = "PrivateArk Service has not started on $env:computername. Errormessage: $errormessage! Check logs and verify service"
-        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
         
 
     }
@@ -125,7 +125,7 @@ if ($ClusterVaultService -in "",$null) {
 
         $errormessage = $_.Exception.message
         $mailbody = "One or more of the services on $env:computername is not running as expected. Errormessage: $errormessage! Check logs and verify service"
-        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+        Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Service' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
         
     }
 }
