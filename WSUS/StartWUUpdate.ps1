@@ -3,20 +3,20 @@
 [CmdletBinding()]
 param (
 	[Parameter()]
-	[string[]]$Recipient = "", # List of reciptions to send the email to. 
+	[string[]]$Recipient = "", # List of recipients to send the email to. 
 	[Parameter()]
 	$SendFrom = "", # The sender email address
 	[Parameter()]
 	$SMTPServer = "", # The SMTP server to send the email through
 	[Parameter()]
-	[int]$SMTPPort = 25, # The SMTP port to send the email through
+	[ValidateRange(1,65535)][int]$SMTPPort = 25, # The SMTP port to send the email through
 	[Parameter()]
-	[bool]$automaticReboot = $false # Specify if the vaults should do an automatic reboot after the updates are installed (true) or not (false)
+	[switch]$automaticReboot # Specify if the vaults should do an automatic reboot after the updates are installed (true) or not (false)
 )
 
 
 # Moves current working directory to where the scriptfiles are
-Set-Location <#path to script files#>
+Set-Location $PSScriptRoot
 
 
 # Opens the necessary services for Windows update to run
@@ -32,13 +32,13 @@ $NeedsReboot = .\InstallUpdates.ps1 -Recipient $Recipient -SendFrom $SendFrom -S
 .\ClosingServices.ps1
 
 # Restarts the server if the $NeedsReboot variable is $true 
-if ($NeedsReboot -eq $true -and $automaticReboot -eq $true) {
+if ($NeedsReboot -eq $true -and $automaticReboot) {
 
-    Restart-Computer
+    Restart-Computer -Force
 
 }
 
-if ($NeedsReboot -eq $true -and $automaticReboot -eq $false) {
+elseif ($NeedsReboot -eq $true -and $automaticReboot -eq $false) {
 
 	Write-Warning -Message "A reboot is required for the updates to finish"
 
@@ -46,6 +46,6 @@ if ($NeedsReboot -eq $true -and $automaticReboot -eq $false) {
 
 else {
 
-	Write-Warning -Message "Updates finished installing, no reboot is required"
+	Write-Output "Updates finished installing, no reboot is required"
 
 }

@@ -60,16 +60,16 @@ if (-NOT [string]::IsNullOrEmpty($args[1]))
 WriteGreen "***** Starting Windows Updates Downloader *****"
 ""
 
-# Variables for the registery path
+# Variables for the registry path
 $WsusRegistryPath = "HKLM:\Software\Policies\Microsoft\Windows\WindowsUpdate"
 
-# Names of the registery variable
+# Names of the registry variable
 $WUServer = "WUServer"
 $WSUSRuleName = "WSUS Outbound port"
 
 ""
 
-#Get the value of WSUS location from the registery
+#Get the value of WSUS location from the registry
 Try
 {
 	if(Test-Path $WsusRegistryPath)
@@ -85,7 +85,7 @@ Try
 }
 Catch
 {
-	WriteRed "Verify that the WSUSServer configuration exists in the Windows registery"
+	WriteRed "Verify that the WSUSServer configuration exists in the Windows registry"
 	DeleteFWRule $WSUSRuleName
 	return
 }
@@ -196,7 +196,7 @@ else
 			else
 			{
 				WriteRed ("Download failed with Error: HResult: " + $DownloadResult.HResult)
-				Write-EventLog -LogName Application -Source "VaultWUUpdate" -EntryType Error -Message -EventId 4006 ("Download complete with HResult: " + $DownloadResult.HResult)
+				Write-EventLog -LogName Application -Source "VaultWUUpdate" -EntryType Error  -EventId 4006 -Message ("Download complete with HResult: " + $DownloadResult.HResult)
 			}
 		}
 		3 { WriteRed ("Download finished with errors, HResult: " + $DownloadResult.HResult) 
