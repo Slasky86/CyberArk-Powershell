@@ -10,7 +10,7 @@ For the Windows Event Viewer logging to work, you need to create a new log sourc
 
     New-EventLog -LogName Application -Source "VaultWUUpdate"
   
-You will also have to specify the path of the scriptfiles, as the StartWUUpdate.ps1 script navigates to that folder. This can be circumvented by specifying "Start in" section of the task scheduler, or starting the script from the folder its resides in.
+You will also have to specify the path of the scriptfiles in the StartWUUpdate.ps1 script, as the script navigates to that folder. This can be circumvented by specifying "Start in" section of the task scheduler, or starting the script from the folder its resides in.
 
 ## What does the scripts do?
 
