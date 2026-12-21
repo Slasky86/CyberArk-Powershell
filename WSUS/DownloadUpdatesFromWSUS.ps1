@@ -5,7 +5,9 @@ param (
 	[Parameter()]
 	$SendFrom = "",
 	[Parameter()]
-	$SMTPServer = ""
+	$SMTPServer = "",
+	[Parameter()]
+	$SMTPPort = 25
 )
 
 Write-EventLog -LogName Application -Source "VaultWUUpdate" -EntryType Information -EventId 4000 -Message "Download-script started"
@@ -138,7 +140,7 @@ if($InputPort2)
 }
 $allPorts = $allPorts + $WSUSPort +'"'
 netsh advfirewall firewall add rule name=$WSUSRuleName dir=out action=allow protocol=TCP remoteport=$allPorts remoteip=$WSUSIp
-netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=25 remoteip=$SMTPServer
+netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=$SMTPPort remoteip=$SMTPServer
 
 #Downloading windows updates
 ""
@@ -219,7 +221,7 @@ else
 		}
 		if ("" -notin $Recipient,$SendFrom,$SMTPServer) {
 
-			Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Windows Update' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer
+			Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Windows Update' -Body $mailbody -Priority High -DeliveryNotificationOption OnSuccess, OnFailure -SmtpServer $SMTPServer -SMTPPort $SMTPPort
 
 		}
 	}

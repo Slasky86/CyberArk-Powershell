@@ -6,23 +6,30 @@ param (
 	[Parameter(Mandatory)]
 	$SendFrom,
 	[Parameter(Mandatory)]
-	$SMTPServer
+	$SMTPServer,
+    [Parameter(Mandatory=$false)]
+	$SMTPPort = 25
 )
 
-netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=25 remoteip=$SMTPServer
+# Opens up port 25 for outgoung SMTP traffic to the defined SMTP server
+netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=$SMTPPort remoteip=$SMTPServer
 
+# Starts a sleep timer for 5 minutes to allow the services to start after a reboot
 Start-Sleep -Seconds 300
 
+# Defines the service names for the CyberArk services that need to be checked after a reboot
 $ServerServiceName = "PrivateArk Server"
 $DRServiceName = "CyberArk Vault Disaster Recovery"
 $ClusterVaultServiceName = "CyberArk Cluster Vault Manager"
 
-
+# Retrieves the status of the CyberArk services after a reboot
 $ClusterVaultService = Get-Service -Name $ClusterVaultServiceName -ErrorAction SilentlyContinue
 $PrivateArkService = Get-service -Name $ServerServiceName -ErrorAction SilentlyContinue
 $DRservice = Get-service -name $DRServiceName -ErrorAction SilentlyContinue
 $ClusterVaultService = Get-Service -Name $ClusterVaultServiceName -ErrorAction SilentlyContinue
 
+# Logic to check if the cluster vault services starts as expected after a reboot 
+# and sends an email to the defined recipients with the status of the services
 if ($ClusterVaultService -notin "",$null) {
 
     try {
@@ -63,6 +70,7 @@ if ($ClusterVaultService -notin "",$null) {
 
 }
 
+# Logic to check if the PrivateArk service starts as expected after a reboot
 if ($ClusterVaultService -in "",$null) {
 
     try {
@@ -122,5 +130,5 @@ if ($ClusterVaultService -in "",$null) {
     }
 }
 
-
+# Deletes the SMTP firewall rule after the script has finished running to avoid any security risks
 netsh advfirewall firewall delete rule name=SMTP-Out dir=out | Out-Null

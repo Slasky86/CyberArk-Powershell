@@ -5,7 +5,9 @@ param (
 	[Parameter()]
 	$SendFrom = "",
 	[Parameter()]
-	$SMTPServer = ""
+	$SMTPServer = "",
+	[Parameter()]
+	$SMTPPort = 25
 )
 
 
@@ -152,7 +154,7 @@ $allPorts = $allPorts + $WSUSPort +'"'
 Write-Host -ForegroundColor Green "Opening WSUS ports"
 netsh advfirewall firewall add rule name=$WSUSRuleName dir=out action=allow protocol=TCP remoteport=$allPorts remoteip=$WSUSIp
 Write-Host -ForegroundColor Green "Opening SMTP ports"
-netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=25 remoteip=$SMTPServer
+netsh advfirewall firewall add rule name=SMTP-Out dir=out action=allow protocol=TCP remoteport=$SMTPPort remoteip=$SMTPServer
 
 #-----------------------------------------------------------------------------#
 ###################    Installing windows updates    ##########################
@@ -316,7 +318,7 @@ else {
 
 if ("" -notin $Recipient,$SendFrom,$SMTPServer) {
 
-	Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Windows Update' -Body $mailbody -SmtpServer $SMTPServer -Priority High -DeliveryNotificationOption OnSuccess, OnFailure 
+	Send-MailMessage -From $SendFrom -To $Recipient -Subject 'CyberArk Vault Windows Update' -Body $mailbody -SmtpServer $SMTPServer -SMTPPort $SMTPPort -Priority High -DeliveryNotificationOption OnSuccess, OnFailure 
 
 }
 
